@@ -29,6 +29,9 @@ export function directivasCsp({ esProduccion }) {
     connectSrc: ["'self'"],
     workerSrc: ["'self'", 'blob:'],
     manifestSrc: ["'self'"],
+    // Trusted Types: el navegador rechaza cualquier texto que intente convertirse en HTML o en código.
+    requireTrustedTypesFor: ["'script'"],
+    trustedTypes: ["'none'"],
     upgradeInsecureRequests: esProduccion ? [] : null,
   };
 }

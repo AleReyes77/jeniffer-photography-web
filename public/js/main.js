@@ -538,24 +538,24 @@ window.JF_mostrarAviso = function (contenedor, texto) {
 
   function buildSlider(el) {
     const slides = SLIDE_SETS[el.dataset.slider] || BODA_SLIDES;
-    el.innerHTML = `
-      <div class="slider__content">
-        <div class="slider__images"></div>
-        <div class="slider__text"></div>
-      </div>
-      <div class="slider__nav">
-        <div class="slider__nav-arrows">
-          <div class="slider__nav-arrow slider__nav-arrow--left">left</div>
-          <div class="slider__nav-arrow slider__nav-arrow--right">right</div>
-        </div>
-        <div class="slider__nav-dots"></div>
-      </div>
-    `;
-
-    const imagesEl2 = el.querySelector(".slider__images");
-    const textEl   = el.querySelector(".slider__text");
-    const dotsEl   = el.querySelector(".slider__nav-dots");
-    imagesEl2.innerHTML = ""; textEl.innerHTML = ""; dotsEl.innerHTML = "";
+    // Sin innerHTML: la CSP (Trusted Types) lo prohíbe en todo el sitio.
+    const caja = (clase, ...dentro) => {
+      const div = document.createElement("div");
+      div.className = clase;
+      div.append(...dentro);
+      return div;
+    };
+    const imagesEl2 = caja("slider__images");
+    const textEl   = caja("slider__text");
+    const dotsEl   = caja("slider__nav-dots");
+    el.replaceChildren(
+      caja("slider__content", imagesEl2, textEl),
+      caja("slider__nav",
+        caja("slider__nav-arrows",
+          caja("slider__nav-arrow slider__nav-arrow--left", "left"),
+          caja("slider__nav-arrow slider__nav-arrow--right", "right")),
+        dotsEl),
+    );
 
     slides.forEach((s, i) => {
       const n = i + 1;
@@ -793,7 +793,7 @@ window.JF_mostrarAviso = function (contenedor, texto) {
 
     function setup() {
       if (st) st.kill(); if (tl) tl.kill();
-      overlay.innerHTML = "";
+      overlay.replaceChildren();
       const chars = measureAndCreateChars(el, raw, placeholder, overlay);
       if (!chars.length) return;
       gsap.set(chars, { transformPerspective: 500 });

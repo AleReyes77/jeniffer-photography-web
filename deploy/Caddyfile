@@ -1,6 +1,8 @@
 # ============================================================
 #  Caddy como proxy inverso: más simple que Nginx y obtiene y renueva
 #  el certificado HTTPS automáticamente. Cada sitio, su propio puerto local.
+#  Desde la versión 2.10 también usa claves resistentes a computadoras cuánticas
+#  (X25519MLKEM768) sin configurar nada: comprueba la tuya con `caddy version`.
 #  Ubicación habitual: /etc/caddy/Caddyfile  →  `sudo systemctl reload caddy`
 # ============================================================
 
