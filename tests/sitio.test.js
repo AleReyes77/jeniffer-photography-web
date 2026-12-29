@@ -78,6 +78,8 @@ describe('Seguridad', () => {
     assert.match(csp, /script-src 'self';/, 'scripts solo del propio dominio');
     assert.match(csp, /script-src-attr 'none'/);
     assert.match(csp, /form-action 'none'/);
+    assert.match(csp, /require-trusted-types-for 'script'/);
+    assert.match(csp, /trusted-types 'none'/);
     assert.equal(r.headers['x-content-type-options'], 'nosniff');
     assert.equal(r.headers['x-powered-by'], undefined);
     assert.match(r.headers['permissions-policy'], /camera=\(self\)/);
